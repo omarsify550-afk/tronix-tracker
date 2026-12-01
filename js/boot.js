@@ -9,6 +9,7 @@
   var pr=await SB.from('nw_profiles').select('uid,name');(pr.data||[]).forEach(function(x){PROF[x.uid]=x.name||''});
   db=sbDB(SB);
   COL.forEach(function(c){db.collection(c).onSnapshot(function(s){var al=s.docs.map(function(d){return Object.assign({id:d.id},d.data())}).sort(byO);if(c==='tasks'||c==='machines'){TR[c]=al.filter(function(x){return x.del});al=al.filter(function(x){return !x.del})}S[c]=al;if($('modal').className.indexOf('hide')>-1)render()},function(){toast('تعذّر تحميل البيانات')})});
+  var dyl='<a data-a="go" data-v="daily">المهام اليومية</a>',dyn=document.querySelector('.nav a[data-v=late]');if(dyn)dyn.insertAdjacentHTML('afterend',dyl);else document.querySelector('.nav').insertAdjacentHTML('beforeend',dyl);
   document.querySelector('.nav').insertAdjacentHTML('beforeend','<a data-a="logout">خروج ('+esc(r.data.name||'')+')</a>');
   if(ROLE!=='admin'&&ROLE!=='manager'){['settings','arch'].forEach(function(v){var a=document.querySelector('.nav a[data-v='+v+']');if(a)a.style.display='none'})}
   render();if(ROLE==='admin'||ROLE==='manager')setTimeout(purgeTrash,10000);if(ROLE==='admin')setTimeout(loadBk,3000)}
